@@ -1,0 +1,1364 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Bear Watch · Companion</title>
+<style>
+:root{color-scheme:dark;--page:#101213;--panel:#191c1c;--raised:#212525;--line:#353a38;--text:#f1f1e7;--muted:#aeb6ad;--accent:#64e9ff;--on-accent:#101e2a;--up:#64e9ff;--down:#ff7b90;font-family:system-ui,sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);line-height:1.5}a{color:var(--accent)}main{max-width:1090px;margin:auto;padding:36px 24px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;letter-spacing:-.05em}h2{font-size:1.18rem;line-height:1.25}h3{font-size:.95rem;line-height:1.25}header p,.hint,small{color:var(--muted)}header p{margin-top:7px}.grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start;gap:20px}.stack{display:grid;gap:16px}.panel{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.panel h2{margin-bottom:11px}.panel p+p{margin-top:6px}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.controls+.controls,.controls+.hint,.hint+.controls{margin-top:10px}.hint,small{font-size:.85rem}button,input,textarea,select{font:inherit}button,input:not([type=checkbox]),textarea,select{min-height:40px;border:1px solid #4a504d;border-radius:7px;color:var(--text);background:var(--raised)}button{padding:6px 12px;font-weight:650;cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{cursor:default;opacity:.48}button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input:not([type=checkbox]),textarea,select{padding:7px 10px;min-width:0}input[type=color]{width:100%;padding:4px}textarea{resize:vertical;width:100%;display:block;min-height:92px}label:not(.check){display:grid;gap:4px;font-weight:600}label small{font-weight:400}.check{display:flex;align-items:center;gap:7px;min-height:36px}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-grid .span{grid-column:1/-1}fieldset{padding:0;margin:10px 0 0;border:0;min-inline-size:0}legend{font-weight:650;margin-bottom:3px}.banner{padding:12px 15px;background:#20241f;border:1px solid #435342;border-radius:8px;margin-bottom:18px}.banner.error{background:#312122;border-color:#734548}.token{max-width:12em}.inventory{list-style:none;padding:0;margin:10px 0}.inventory li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 4px 8px;border-bottom:1px solid var(--line)}.inventory .row-controls{display:flex;gap:4px}.inventory button{min-height:32px;padding:3px 8px}.inventory code{color:var(--muted);font-size:.76rem;margin-left:5px}.review{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:7px}.review ul{padding-left:20px;margin:5px 0 0}.review .controls{margin-top:6px}.previews{position:sticky;top:18px}.preview{overflow:hidden;background:#121717;border:1px solid #404844;border-radius:10px;padding:11px;font-family:ui-monospace,Consolas,monospace}.preview+.preview{margin-top:12px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:.75rem;letter-spacing:.06em;color:var(--muted)}.preview-head h3{color:var(--text);font-size:.8rem}.screen{display:grid;gap:3px;max-height:102px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#535d57 transparent}.screen.with-absolute{max-height:132px}.screen.with-absolute button{min-height:42px}.screen .delta small{display:block;color:inherit;margin-left:0}.screen button{font:inherit;font-size:.83rem;padding:3px 6px;min-height:32px;border-color:transparent;background:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(4.2em,auto) minmax(0,64px);align-items:center;gap:6px;text-align:left}.screen button[aria-current=true]{background:#282e2a;border-color:#4c5950}.screen button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.screen button small{margin-left:4px;font-size:.68rem}.screen.no-lines button{grid-template-columns:minmax(0,1fr) auto minmax(4.2em,auto)}.screen .no-data{padding:12px 6px;color:var(--muted);font-size:.8rem}.positive{color:var(--up)}.negative{color:var(--down)}.quote{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:4px 0 0}.quote strong{font-size:1.22rem}.quote small{display:block}.ranges{display:flex;gap:4px;margin-top:7px}.ranges button{flex:1;padding:3px 4px;font:inherit;font-size:.8rem;min-height:29px}.ranges button[aria-pressed=true]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}canvas{width:100%;height:auto;display:block}.save{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.reference{margin-top:22px}.reference ol{margin:6px 0 0;padding-left:22px}.reference dt{font-weight:700}.reference dd{margin:0 0 8px}.reference a{overflow-wrap:anywhere}[hidden]{display:none!important}footer{margin-top:16px;color:var(--muted);font-size:.82rem}
+@media(max-width:780px){main{padding:20px 14px 40px}.grid{grid-template-columns:1fr}.previews{position:static}.preview-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.preview+.preview{margin-top:0}.screen button{grid-template-columns:minmax(0,1fr) auto minmax(3.4em,auto) minmax(0,40px);font-size:.74rem}}
+@media(max-width:550px){.preview-group{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}header{align-items:flex-start}.screen button{grid-template-columns:minmax(0,1fr) auto minmax(4.2em,auto) minmax(0,55px)}}
+@page{margin:17mm}@media print{body,main,.reference{background:#fff!important;color:#111!important}main{padding:0}header,.banner,.grid,footer,.no-print{display:none!important}.reference{font-size:11pt;border:none;margin:0;padding:0}.reference h2{font-size:20pt}.reference,.reference h3,.reference a,.reference small{color:#111!important}.reference dl,.reference ol{break-inside:avoid}}
+.identity{display:flex;align-items:center;gap:14px}.identity img{flex:none;image-rendering:auto}@media(max-width:550px){.identity{gap:9px}.identity img{width:38px;height:38px}}
+.menu{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.menu button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.connection{margin-bottom:16px}.connection .hint,.tool-message{margin-top:9px}.tool-message.error{color:var(--down)}.diagnostic-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin:0 0 13px}.diagnostic-status div{min-width:0;border-left:2px solid var(--line);padding-left:8px}.diagnostic-status dt{font-size:.8rem;color:var(--muted)}.diagnostic-status dd{margin:2px 0 0;font-weight:650;overflow-wrap:anywhere}.device-log{padding-left:1.55em;margin:10px 0 0}.device-log li{padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.device-log time{color:var(--muted);font-family:ui-monospace,Consolas,monospace;margin-right:.6em}
+@media print{#quick-reference[hidden]{display:block!important}}
+
+/* Quick reference */
+.masthead{display:block}
+.masthead h1{margin:0}
+.title-banner{display:block;width:100%;height:auto;border-radius:12px}
+.masthead-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.masthead-actions .identity img{width:136px;height:136px}
+.reference-intro{margin:8px 0 18px;color:var(--muted)}
+.screen-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.screen-card{padding:12px;background:var(--raised);border:1px solid var(--line);border-radius:11px;min-width:0}
+.screen-card h3{font-size:1.05rem;margin-bottom:9px}
+.screen-image{position:relative;max-width:350px;margin:auto}
+.screen-image img{display:block;width:100%;height:auto;border-radius:9px}
+.screen-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.8rem;font-weight:750;box-shadow:0 0 0 2px var(--page)}
+.screen-key{list-style:none;padding:0;margin:12px 0 0;counter-reset:screen-key}
+.screen-key li{position:relative;padding-left:2em;margin:0 0 .45em;counter-increment:screen-key;font-size:.88rem}
+.screen-key li::before{content:counter(screen-key);position:absolute;left:0;top:.03em;width:1.4em;text-align:center;border:1px solid var(--accent);border-radius:5px;color:var(--accent);font-size:.85em;font-weight:750}
+.reference-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.reference-details dl{margin:8px 0 0}
+.reference-setup{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.reference-setup li{margin-bottom:.35em}
+@media(max-width:740px){.screen-guide{grid-template-columns:1fr}.masthead-actions .identity img{width:96px;height:96px}}
+@media(max-width:500px){.reference-details{grid-template-columns:1fr;gap:12px}.masthead-actions .identity p{font-size:.81rem}.masthead-actions button{flex:none}.masthead-actions{gap:8px}}
+@page{size:A4 portrait;margin:11mm}
+@media print{
+  .masthead{display:block!important;border:0;padding:0;margin:0 0 3mm}
+  .title-banner{height:36mm;width:100%;object-fit:contain;object-position:left center}
+  .reference h2{font-size:15pt}.reference h3{font-size:10pt}
+  .reference-intro{margin:1mm 0 2mm;color:#333}
+  .screen-guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm}
+  .screen-card{background:#fff;border-color:#ccc;padding:2mm;break-inside:avoid}
+  .screen-image{max-width:49mm}
+  .screen-card h3{margin:0 0 1mm}
+  .screen-pin{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .screen-key{margin-top:2mm}.screen-key li{font-size:8pt;margin-bottom:.8mm}
+  .screen-key li::before{color:#134454;border-color:#134454}
+  .reference,.reference-details,.reference-setup{font-size:8.5pt;line-height:1.25}
+  .reference-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin-top:3mm}
+  .reference-details dl{margin:1mm 0 0}.reference-details dd{margin-bottom:1mm}
+  .reference-setup{margin-top:2mm;padding-top:2mm}
+}
+
+.daily-chart-only .multi-range-only { display: none !important; }
+.chart-preview{position:relative;max-width:468px;margin:0 auto;background:#080b10;border-radius:7px;overflow:hidden}
+.chart-preview canvas{aspect-ratio:1;image-rendering:auto}
+.chart-style-toggle{position:absolute;left:calc(73.08% - 17px);top:calc(14.1% - 17px);width:34px;height:34px;min-height:34px;padding:7px;display:grid;place-items:center;background:#101820;border:1px solid #51616a;border-radius:50%;color:#f1f1e7}
+.chart-style-toggle svg{width:18px;height:18px;display:block}
+.replay-preview{min-height:30px;padding:3px 8px;font-size:.76rem}
+.ticker-clock{padding:2px 0 5px;text-align:center;color:#aeb6ad;font-size:.72rem;line-height:1.2}
+.ticker-state{display:flex;justify-content:center;gap:10px;padding-top:5px;color:#aeb6ad;font-size:.68rem;letter-spacing:.04em}
+</style>
+</head>
+<body class="daily-chart-only">
+<main>
+<header class="masthead">
+  <h1><img class="title-banner" src="../docs/header-banner-trend.webp" width="2172" height="724" alt="Bear Watch. Market moves at a glance."></h1>
+  <div class="masthead-actions no-print">
+    <div class="identity"><img id="bear-mark" width="136" height="136" alt="Bear Watch logo" src="data:image/png;base64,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"><p>Quick reference and setup for the M5Stack StopWatch</p></div>
+    <button type="button" id="print">Print reference</button>
+  </div>
+</header>
+<nav class="menu no-print" aria-label="Companion menus">
+  <button type="button" aria-controls="quick-reference" aria-pressed="true">Quick Reference Card</button>
+  <button type="button" aria-controls="configure-watch" aria-pressed="false">Configure Watch</button>
+  <button type="button" aria-controls="device-tools" aria-pressed="false">Live Status &amp; Logs</button>
+</nav>
+<div id="connection" class="no-print" hidden>
+  <div class="banner" id="message" role="status" aria-live="polite">Connect a watch to load and save its settings. You can preview changes offline.</div>
+  <section class="panel connection" aria-labelledby="usb">
+    <h2 id="usb">Connect the watch</h2>
+    <div class="controls" id="usb-controls"><button type="button" id="connect-usb">Connect over USB</button><button type="button" id="disconnect-usb" hidden>Disconnect USB</button></div>
+    <form id="ap-form" class="controls" hidden>
+      <label for="token">Code on watch</label>
+      <input class="token" id="token" type="password" autocomplete="off" required aria-describedby="connection-guide">
+      <button type="submit" id="connect-ap">Connect to setup Wi-Fi</button>
+    </form>
+    <p class="hint" id="connection-state" role="status">Offline preview</p>
+    <p class="hint" id="connection-guide">Use a USB data cable with desktop Chrome or Edge. For setup Wi-Fi, hold the watch’s right button for 1.5 seconds while it is awake, then join the network shown on its screen.</p>
+  </section>
+</div>
+<div id="configure-watch" class="grid" hidden>
+  <div class="stack">
+    <form id="settings" class="stack" autocomplete="off">
+      <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">Watchlist</h2>
+        <label for="import">Paste market links or symbols</label>
+        <textarea id="import" aria-describedby="import-guide" spellcheck="false" placeholder="https://www.google.com/finance/quote/ABEC:FRA&#10;AAPL:NASDAQ"></textarea>
+        <p class="hint" id="import-guide">Separate entries with spaces, commas, or lines. Confirm any bare symbol before importing. Exchange codes are kept with each symbol.</p>
+        <div class="controls"><button type="button" id="review">Review entries</button><label class="check"><input type="checkbox" id="replace-list"> Replace watchlist on import</label></div>
+        <section class="review" id="review-panel" aria-labelledby="review-title" hidden>
+          <h3 id="review-title">Import review</h3>
+          <div id="import-review"></div>
+          <div class="controls"><button type="button" id="confirm-import">Apply reviewed entries</button><button type="button" id="cancel-import">Cancel</button></div>
+        </section>
+        <ol id="watchlist" class="inventory" aria-label="Watchlist order"></ol>
+        <p class="hint" id="watchlist-count"></p>
+      </section>
+      <section class="panel" aria-labelledby="display-title">
+        <h2 id="display-title">Display</h2>
+        <div class="form-grid">
+          <label class="multi-range-only">Default chart range<select id="range"><option>1D</option><option>1W</option><option>3M</option><option>1Y</option></select></label>
+          <label>Chart type<select id="chart-style"><option value="line">Line</option><option value="candles">Candlesticks</option></select></label>
+          <label>Clock time zone<select id="time-zone"><option value="Etc/UTC">UTC</option><option value="Europe/Zurich">Central Europe (Zurich)</option><option value="Europe/London">United Kingdom (London)</option><option value="Europe/Athens">Eastern Europe (Athens)</option><option value="America/New_York">U.S. Eastern (New York)</option><option value="America/Chicago">U.S. Central (Chicago)</option><option value="America/Denver">U.S. Mountain (Denver)</option><option value="America/Los_Angeles">U.S. Pacific (Los Angeles)</option><option value="America/Phoenix">Arizona (Phoenix)</option><option value="America/Sao_Paulo">Brazil (São Paulo)</option><option value="Asia/Dubai">UAE (Dubai)</option><option value="Asia/Kolkata">India (Kolkata)</option><option value="Asia/Singapore">Singapore</option><option value="Asia/Tokyo">Japan (Tokyo)</option><option value="Australia/Brisbane">Australia (Brisbane)</option></select></label>
+          <label class="check"><input id="auto-time-zone" type="checkbox"> Detect the time zone in this browser</label>
+          <p class="hint span" id="zone-note" role="status">The watch uses the time zone you save here.</p>
+          <label>Gain and loss colors<select id="palette"><option value="classic">Split Signal</option><option value="alternate">Alternate</option><option value="custom">Custom</option></select></label>
+          <label id="down-label" hidden>Loss color<input id="down-color" type="color" value="#ff7b90"></label>
+          <label id="up-label" hidden>Gain color<input id="up-color" type="color" value="#64e9ff"></label>
+          <p class="hint span" id="color-guide" hidden>Choose colors with at least 4.5:1 contrast on the watch background.</p>
+        </div>
+        <fieldset>
+          <legend>Standby and wake</legend>
+          <div class="form-grid">
+            <label>Standby display<select id="display-mode" aria-describedby="standby-note"><option value="always">Always on (dim)</option><option value="upright">Upright only (dim)</option></select></label>
+            <label class="check"><input type="checkbox" id="shake-to-wake"> Shake to wake</label>
+            <p class="hint span" id="standby-note">In Upright only mode, the screen goes dark in standby when the watch is tilted away from upright.</p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Display fields</legend>
+          <div class="form-grid">
+            <label class="check"><input type="checkbox" id="venue" checked> Venue</label>
+            <label class="check"><input type="checkbox" id="absolute"> Absolute change</label>
+            <label class="check multi-range-only"><input type="checkbox" id="sparklines" checked> Sparklines</label>
+          </div>
+        </fieldset>
+      </section>
+      <section class="panel" aria-labelledby="wifi-title">
+        <h2 id="wifi-title">Network and data</h2>
+        <p class="hint">Leave a secret field blank to keep its saved value for the current network or provider. Enter a new password if you change to a protected Wi-Fi network.</p>
+        <div class="form-grid">
+          <label class="span">Wi-Fi name (SSID)<input id="ssid" maxlength="32" spellcheck="false" autocomplete="off"></label>
+          <label>Wi-Fi password<input id="password" maxlength="64" type="password" autocomplete="new-password"><small id="password-state">Saved state unknown</small></label>
+          <label class="check"><input id="clear-password" type="checkbox"> Clear Wi-Fi password</label>
+          <label>Twelve Data API key<input id="twelve-data" maxlength="128" type="password" autocomplete="new-password"><small id="twelve-data-state">Saved state unknown</small></label>
+          <label class="check"><input id="clear-twelve-data" type="checkbox"> Clear Twelve Data key</label>
+          <p class="hint span">For U.S. stocks on a personal watch, use the key pair from a free Alpaca Basic paper account. Prices come from IEX. EODHD provides daily closes for supported DAX and Frankfurt entries.</p>
+          <label>Alpaca key ID<input id="alpaca-key" maxlength="128" type="password" autocomplete="new-password"><small id="alpaca-key-state">Saved state unknown</small></label>
+          <label class="check"><input id="clear-alpaca-key" type="checkbox"> Clear Alpaca key ID</label>
+          <label>Alpaca secret key<input id="alpaca-secret" maxlength="128" type="password" autocomplete="new-password"><small id="alpaca-secret-state">Saved state unknown</small></label>
+          <label class="check"><input id="clear-alpaca-secret" type="checkbox"> Clear Alpaca secret key</label>
+          <label>EODHD API key<input id="eodhd" maxlength="128" type="password" autocomplete="new-password"><small id="eodhd-state">Saved state unknown</small></label>
+          <label class="check"><input id="clear-eodhd" type="checkbox"> Clear EODHD key</label>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="alarm-title">
+        <h2 id="alarm-title">Movement alarm</h2>
+        <label class="check"><input type="checkbox" id="alarm" checked> Alert on a sharp move in either direction</label>
+        <div class="form-grid">
+          <label>Threshold (%)<input id="threshold" type="number" min="0.1" max="50" step="any" value="3" required></label>
+          <label>Lookback (minutes)<input id="window" type="number" min="10" max="60" step="1" value="15" required></label>
+        </div>
+        <label class="check"><input type="checkbox" id="sound"> Play a sound when the alarm triggers</label>
+      </section>
+      <div class="save"><button type="submit" id="save" class="primary" disabled>Save to watch</button></div>
+    </form>
+  </div>
+  <aside class="panel previews" aria-labelledby="preview-title">
+    <h2 id="preview-title">On-watch previews</h2>
+    <p class="hint" style="margin-bottom:10px">Illustrative data. Select an instrument and range to see how it will look.</p>
+    <div class="preview-group">
+      <section class="preview" aria-labelledby="overview-title">
+        <div class="preview-head"><h3 id="overview-title">Ticker</h3><span>SYMBOL · PRICE · DAY %</span></div>
+        <div id="ticker-clock" class="ticker-clock" aria-label="Local clock"></div>
+        <div id="overview" class="screen"></div>
+        <div id="ticker-state" class="ticker-state" aria-label="Local clock and market state"><span id="ticker-as-of"></span><span id="ticker-market-state">MARKET UNKNOWN</span></div>
+      </section>
+      <section class="preview" aria-labelledby="detail-title">
+        <div class="preview-head"><h3 id="detail-title">Chart</h3><button id="replay-preview" class="replay-preview" type="button" aria-pressed="false">Alert Replay</button></div>
+        <div class="chart-preview">
+          <canvas id="chart" width="468" height="468" aria-label="Illustrative C152 chart preview"></canvas>
+          <button id="chart-style-toggle" class="chart-style-toggle" type="button" aria-label="Switch to candlesticks" title="Switch chart style"><svg id="chart-style-icon" viewBox="0 0 20 20" aria-hidden="true"></svg></button>
+        </div>
+        <div class="ranges multi-range-only" id="preview-ranges" aria-label="Preview chart range"></div>
+      </section>
+    </div>
+  </aside>
+</div>
+<div id="device-tools" class="stack no-print" hidden>
+  <section class="panel" aria-labelledby="status-title">
+    <h2 id="status-title">Device status</h2>
+    <dl class="diagnostic-status" id="device-status" hidden></dl>
+    <button type="button" id="refresh-device" disabled>Refresh status and logs</button>
+    <p class="hint tool-message" id="device-message" role="status">Connect the watch to read its status and logs.</p>
+  </section>
+  <section class="panel" aria-labelledby="test-title">
+    <h2 id="test-title">Device tests</h2>
+    <div class="controls" id="test-controls">
+      <button type="button" data-test="display" disabled>Test display</button>
+      <button type="button" data-test="haptic" disabled>Test vibration</button>
+      <button type="button" data-test="speaker" disabled>Test speaker</button>
+    </div>
+    <p class="hint tool-message" id="test-message" role="status">Connect the watch to run a test.</p>
+  </section>
+  <section class="panel" aria-labelledby="device-log-title">
+    <h2 id="device-log-title">Recent device events</h2>
+    <p class="hint" id="device-log-empty">Device events appear here after connecting.</p>
+    <ol class="device-log" id="device-log" hidden></ol>
+  </section>
+</div>
+<section id="quick-reference" class="panel reference" aria-labelledby="controls">
+  <h2 id="controls">Bear Watch quick reference</h2>
+  <p class="reference-intro">Use the numbers to find each element on the watch. These simulator examples use sample prices.</p>
+  <div class="screen-guide">
+    <article class="screen-card" aria-labelledby="screen-02-chart">
+      <h3 id="screen-02-chart">Chart</h3>
+      <div class="screen-image">
+        <img src="../tests/golden/02-chart.png" width="468" height="468" alt="Chart screen with numbered callouts explained below">
+        <span class="screen-pin" style="--x:70%;--y:8%" aria-hidden="true">1</span>
+        <span class="screen-pin" style="--x:38%;--y:26%" aria-hidden="true">2</span>
+        <span class="screen-pin" style="--x:90%;--y:17%" aria-hidden="true">3</span>
+        <span class="screen-pin" style="--x:90%;--y:25%" aria-hidden="true">4</span>
+        <span class="screen-pin" style="--x:87%;--y:55%" aria-hidden="true">5</span>
+        <span class="screen-pin" style="--x:72%;--y:14%" aria-hidden="true">6</span>
+        <span class="screen-pin" style="--x:79%;--y:90%" aria-hidden="true">7</span>
+      </div>
+      <ol class="screen-key">
+        <li><b>Instrument</b> The centered symbol identifies the selected listing.</li>
+        <li><b>Daily high and low</b> Max and Min show the day's price extremes.</li>
+        <li><b>Latest quote</b> The right side shows the latest available price, or a dash when unavailable.</li>
+        <li><b>Daily change</b> Change from the previous close. Blue marks gains and red marks losses.</li>
+        <li><b>Price history</b> The edge-to-edge plot uses local-time ticks. Drag to inspect a sample.</li>
+        <li><b>Chart style</b> Tap the centered icon to switch between Line and Candles. Press Right to advance to the next asset.</li>
+        <li><b>Local time and status</b> The centered footer shows As-of time, connection state, and market state.</li>
+      </ol>
+    </article>
+    <article class="screen-card" aria-labelledby="screen-04-ticker">
+      <h3 id="screen-04-ticker">Ticker</h3>
+      <div class="screen-image">
+        <img src="../tests/golden/04-ticker.png" width="468" height="468" alt="Ticker screen with numbered callouts explained below">
+        <span class="screen-pin" style="--x:70%;--y:10%" aria-hidden="true">1</span>
+        <span class="screen-pin" style="--x:15%;--y:32%" aria-hidden="true">2</span>
+        <span class="screen-pin" style="--x:24%;--y:38%" aria-hidden="true">3</span>
+        <span class="screen-pin" style="--x:84%;--y:31%" aria-hidden="true">4</span>
+        <span class="screen-pin" style="--x:70%;--y:85%" aria-hidden="true">5</span>
+      </div>
+      <ol class="screen-key">
+        <li><b>Local clock and screen</b> The top clock uses the selected time zone. Press Left to switch to Chart.</li>
+        <li><b>Listing</b> The highlighted symbol and venue identify the selected instrument.</li>
+        <li><b>Instrument name</b> The name and listing code sit under each symbol.</li>
+        <li><b>Price and daily change</b> Each row shows its latest quote and signed daily move.</li>
+        <li><b>As-of and status</b> The footer gives the update time and market state without repeating the zone. Swipe for more rows, or tap a row to open its chart.</li>
+      </ol>
+    </article>
+    <article class="screen-card" aria-labelledby="screen-07-alert-replay">
+      <h3 id="screen-07-alert-replay">Alert Replay</h3>
+      <div class="screen-image">
+        <img src="../tests/golden/07-alert-replay.png" width="468" height="468" alt="Alert Replay screen with numbered callouts explained below">
+        <span class="screen-pin" style="--x:70%;--y:9%" aria-hidden="true">1</span>
+        <span class="screen-pin" style="--x:88%;--y:22%" aria-hidden="true">2</span>
+        <span class="screen-pin" style="--x:87%;--y:55%" aria-hidden="true">3</span>
+        <span class="screen-pin" style="--x:50%;--y:34%" aria-hidden="true">4</span>
+        <span class="screen-pin" style="--x:69%;--y:15%" aria-hidden="true">5</span>
+      </div>
+      <ol class="screen-key">
+        <li><b>Alert and instrument</b> The replay header identifies the symbol whose movement triggered the alert.</li>
+        <li><b>Quote and daily change</b> The right side shows the latest price and its daily move; Max and Min show the day's extremes.</li>
+        <li><b>Trigger samples</b> The marked interval on the plot shows the samples behind the move.</li>
+        <li><b>Cursor sample</b> The readout above the plot gives the selected local time and price.</li>
+        <li><b>Move and window</b> The header below the symbol gives the alert move and lookback. Either button silences the alarm.</li>
+      </ol>
+    </article>
+  </div>
+  <div class="reference-details">
+    <section aria-labelledby="watch-controls-title">
+      <h3 id="watch-controls-title">Buttons and alerts</h3>
+      <dl>
+        <dt>Left and Right</dt><dd>Left switches screens. A short press on Right cycles assets on Chart. Hold Right for 1.5 seconds while awake to open or close setup Wi-Fi.</dd>
+        <dt class="no-print">Startup</dt><dd class="no-print">The bear mark stays up while the watch loads its opening view. After 32 seconds, it shows the available data and connection status.</dd>
+        <dt>Wake</dt><dd>After 20 seconds, the standby display dims or goes dark based on your settings. Raise your wrist, tap the screen or press a button to wake it. You can also enable Shake to wake.</dd>
+        <dt>Vibration</dt><dd>A drop gives one long pulse. A rise gives two short pulses. Sound is optional. Either button silences the alert.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="reference-data-title">
+      <h3 id="reference-data-title">Read the quote status</h3>
+      <dl>
+      <dt>Closed, Delayed or End of day</dt><dd>Check the quote time before comparing prices. An end-of-day chart shows one dated bar with the latest session's open, high, low and close.</dd>
+        <dt>Stale, Offline or Unavailable</dt><dd>A cached price can stay visible with its last timestamp. A dash means the watch has no usable value.</dd>
+        <dt>Alert eligibility</dt><dd>Movement alerts need an enabled rule and a qualified, fresh feed. Delayed and display-only quotes do not trigger them.</dd>
+      </dl>
+    </section>
+  </div>
+  <section class="reference-setup" aria-labelledby="reference-setup-title">
+    <h3 id="reference-setup-title">Configure the watch</h3>
+    <ol>
+      <li>Open <b>Configure Watch</b>. Connect with a USB data cable in desktop Chrome or Edge, or join the setup Wi-Fi and enter the key shown on the watch.</li>
+      <li>Paste Google Finance quote links or <b>SYMBOL:EXCHANGE</b> entries. Confirm the listings, arrange the ticker order, and choose the display settings.</li>
+      <li>Choose <b>Save to watch</b> and wait for confirmation. <b>Live Status &amp; Logs</b> has connection details and display, vibration and speaker tests.</li>
+    </ol>
+  </section>
+</section>
+<footer>Settings are saved on the watch.</footer>
+</main>
+<script>
+
+"use strict";
+
+const byId = id => document.getElementById(id);
+const ranges = ["1D", "1W", "3M", "1Y"];
+const palettes = { classic: ["#64e9ff", "#ff7b90"], alternate: ["#62deff", "#ffc166"] };
+const maxRows = 12;
+// Keep the importer offline and match hosts from https://www.google.com/supported_domains exactly.
+const googleDomainSuffixes = new Set(`
+  com cat
+  ad ae al am as at az ba be bf bg bi bj bs bt by ca cd cf cg ch ci cl cm cn cv cz de dj dk dm dz
+  ee es fi fm fr ga ge gg gl gm gr gy hn hr ht hu ie im iq is it je jo kg ki kz la li lk lt lu lv
+  md me mg mk ml mn mu mv mw ne nl no nr nu pl pn ps pt ro rs ru rw sc se sh si sk sm sn so sr st
+  td tg tl tm tn to tt vu ws
+  co.ao co.bw co.ck co.cr co.id co.il co.in co.jp co.ke co.kr co.ls co.ma co.mz co.nz co.th co.tz
+  co.ug co.uk co.uz co.ve co.vi co.za co.zm co.zw
+  com.af com.ag com.ar com.au com.bd com.bh com.bn com.bo com.br com.bz com.co com.cu com.cy
+  com.do com.ec com.eg com.et com.fj com.gh com.gi com.gt com.hk com.jm com.kh com.kw com.lb
+  com.ly com.mm com.mt com.mx com.my com.na com.ng com.ni com.np com.om com.pa com.pe com.pg
+  com.ph com.pk com.pr com.py com.qa com.sa com.sb com.sg com.sl com.sv com.tj com.tr com.tw
+  com.ua com.uy com.vc com.vn
+`.trim().split(/\s+/));
+const venueNames = {
+  XNAS: "NASDAQ", XNGS: "NASDAQ Global Select", XNYS: "NYSE", XASE: "NYSE American",
+  BATS: "Cboe BZX", ARCX: "NYSE Arca", AGG: "Crypto aggregate", INDEXDB: "DAX index", XFRA: "Frankfurt"
+};
+const venueAliases = {
+  NASDAQ: "XNAS", XNAS: "XNAS", XNGS: "XNGS", NYSE: "XNYS", XNYS: "XNYS",
+  NYSEAMERICAN: "XASE", AMEX: "XASE", XASE: "XASE", BATS: "BATS", CBOE: "BATS",
+  NYSEARCA: "ARCX", ARCA: "ARCX", ARCX: "ARCX", AGG: "AGG", INDEXDB: "INDEXDB",
+  FRA: "XFRA", XFRA: "XFRA"
+};
+const usVenues = ["XNAS", "XNGS", "XNYS", "XASE", "BATS", "ARCX"];
+const venueDefaults = [
+  {symbol:"AAPL", venue:"XNGS"}, {symbol:"IBM", venue:"XNYS"}, {symbol:"BTC/USD", venue:"AGG"},
+  {symbol:"ETH/USD", venue:"AGG"}, {symbol:"DAX", venue:"INDEXDB"},
+  {symbol:"ABEC", venue:"XFRA"}, {symbol:"AMZ", venue:"XFRA"}
+];
+const fixtureQuotes = {
+  AAPL: [232.42, 1.29, "USD"], IBM: [249.85, -0.66, "USD"], "BTC/USD": [78325.17, 2.18, "USD"],
+  "ETH/USD": [2383.17, -1.23, "USD"], DAX: [23918.12, 0.44, "points"],
+  ABEC: [165.12, -0.38, "EUR"], AMZ: [194.78, 0.51, "EUR"]
+};
+
+const c152PreviewLayout = {
+  symbol:[234,36], maximum:[75,91], minimum:[75,112], quote:[392,80], change:[392,115],
+  style:[342,66], plot:[0,137,468,362], ticks:[368], asOf:[234,405], state:[234,423], replayHeader:[234,71], replaySample:[234,126]
+};
+
+let watchlist = venueDefaults.map(row => ({...row}));
+let selection = "AAPL:XNGS";
+let previewRange = "1D";
+let dailyOnly = true;
+let replayPreview = false;
+let reviewedEntries = [];
+
+function element(tag, value, className) {
+  const result = document.createElement(tag);
+  if (value !== undefined) result.textContent = value;
+  if (className) result.className = className;
+  return result;
+}
+
+function rowKey(row) {
+  return row.symbol + ":" + row.venue;
+}
+
+function normalizeSymbol(symbol) {
+  return symbol.replace(/^(BTC|ETH)-USD$/, "$1/USD");
+}
+
+function venueFor(symbol, exchange) {
+  const venue = Object.hasOwn(venueAliases, exchange) ? venueAliases[exchange] : "";
+  // The default Apple's MIC is more specific than Google Finance's NASDAQ label.
+  return symbol === "AAPL" && exchange === "NASDAQ" ? "XNGS" : venue;
+}
+
+function supports(symbol, venue) {
+  if (symbol.length > 16) return false;
+  if (venue === "XFRA") return symbol === "ABEC" || symbol === "AMZ";
+  if (venue === "INDEXDB") return symbol === "DAX";
+  if (venue === "AGG") return /^[A-Z0-9.-]+\/[A-Z0-9.-]+$/.test(symbol);
+  if (venueDefaults.some(row => row.symbol === symbol && ["XFRA", "INDEXDB", "AGG"].includes(row.venue))) return false;
+  return usVenues.includes(venue) && /^[A-Z0-9][A-Z0-9.-]*$/.test(symbol);
+}
+
+function parseEntry(raw) {
+  let entry = raw.trim();
+  if (/^https?:\/\//i.test(entry)) {
+    try {
+      const url = new URL(entry);
+      const host = /^(?:www\.)?google\.(.+)$/.exec(url.hostname);
+      if (!googleDomainSuffixes.has(host?.[1])) {
+        return {raw, error:"Use a recognized Google Finance quote link, or enter SYMBOL:EXCHANGE."};
+      }
+      const path = /^\/finance\/quote\/(.+?)\/?$/i.exec(url.pathname);
+      if (!path) return {raw, error:"Use the URL of a specific Google Finance quote."};
+      entry = decodeURIComponent(path[1]);
+    } catch {
+      return {raw, error:"The link is malformed."};
+    }
+  }
+
+  const match = /^([A-Z0-9./-]+)(?::([A-Z0-9_ -]+))?$/i.exec(entry);
+  if (!match || match[1].length > 21) return {raw, error:"Use SYMBOL:EXCHANGE."};
+  const symbol = normalizeSymbol(match[1].toUpperCase());
+  if (match[2]) {
+    const exchange = match[2].toUpperCase().replace(/[ _-]/g, "");
+    const venue = venueFor(symbol, exchange);
+    if (!supports(symbol, venue)) return {raw, error:"That symbol and exchange are unsupported together."};
+    return {raw, symbol, venue};
+  }
+
+  const known = venueDefaults.find(row => row.symbol === symbol);
+  const possibleVenues = known && !usVenues.includes(known.venue) ? [known.venue] :
+    usVenues.filter(venue => supports(symbol, venue));
+  if (!possibleVenues.length) return {raw, error:"Add a supported exchange code."};
+  return {raw, symbol, possibleVenues, venue:""};
+}
+
+function reviewImport() {
+  const source = byId("import").value;
+  const tokens = source.trim().split(/[\s,;]+/).filter(Boolean);
+  reviewedEntries = tokens.map(parseEntry);
+  const review = byId("import-review");
+  review.replaceChildren();
+  byId("review-panel").hidden = false;
+  byId("confirm-import").disabled = !reviewedEntries.some(entry => !entry.error);
+  if (!tokens.length) {
+    review.append(element("p", "Paste a link or symbol to review.", "hint"));
+    return;
+  }
+
+  const entries = element("ul");
+  for (const entry of reviewedEntries) {
+    const item = element("li");
+    if (entry.error) {
+      item.append(element("code", entry.raw), document.createTextNode(" — " + entry.error));
+      entries.append(item);
+      continue;
+    }
+    if (entry.possibleVenues) {
+      const label = element("label");
+      label.append(element("span", entry.symbol + " · Confirm its exchange"));
+      const chooser = element("select");
+      chooser.append(new Option("Choose exchange or skip", ""));
+      for (const venue of entry.possibleVenues) chooser.append(new Option(venueNames[venue] + " (" + venue + ")", venue));
+      chooser.addEventListener("change", () => { entry.venue = chooser.value; });
+      label.append(chooser);
+      item.append(label);
+    } else {
+      item.textContent = entry.symbol + " · " + venueNames[entry.venue] + " (" + entry.venue + ")";
+    }
+    entries.append(item);
+  }
+  review.append(entries);
+}
+
+function importReviewed() {
+  const result = byId("replace-list").checked ? [] : watchlist.slice();
+  const seen = new Set(result.map(rowKey));
+  let added = 0;
+  let skipped = 0;
+  let duplicates = 0;
+  let capacity = 0;
+  for (const entry of reviewedEntries) {
+    if (entry.error || !entry.venue) { skipped++; continue; }
+    const row = {symbol:entry.symbol, venue:entry.venue};
+    const key = rowKey(row);
+    if (seen.has(key)) { duplicates++; continue; }
+    if (result.length === maxRows) { capacity++; continue; }
+    seen.add(key);
+    result.push(row);
+    added++;
+  }
+  if (!added && byId("replace-list").checked) {
+    showMessage("Choose at least one supported entry before replacing your watchlist.", true);
+    return;
+  }
+  watchlist = result;
+  byId("review-panel").hidden = true;
+  const notes = [added + (added === 1 ? " entry added" : " entries added")];
+  if (duplicates) notes.push(duplicates + " duplicate" + (duplicates === 1 ? "" : "s") + " skipped");
+  if (skipped) notes.push(skipped + " unsupported or unconfirmed");
+  if (capacity) notes.push(capacity + " over the watchlist limit");
+  showMessage(notes.join(" · ") + ".");
+  drawSettingsList();
+}
+
+function drawSettingsList() {
+  if (!busy) byId("save").textContent = "Save to watch";
+  const list = byId("watchlist");
+  list.replaceChildren();
+  watchlist.forEach((row, index) => {
+    const item = element("li");
+    const identity = element("span", row.symbol);
+    identity.append(element("code", row.venue));
+    const controls = element("span", undefined, "row-controls");
+    const moves = [["↑", "Move up", -1], ["↓", "Move down", 1], ["×", "Remove", 0]];
+    for (const [icon, action, step] of moves) {
+      const button = element("button", icon);
+      button.type = "button";
+      button.title = action + " " + row.symbol;
+      button.setAttribute("aria-label", button.title);
+      button.disabled = step === -1 && index === 0 || step === 1 && index === watchlist.length - 1;
+      button.addEventListener("click", () => {
+        const [entry] = watchlist.splice(index, 1);
+        if (step) watchlist.splice(index + step, 0, entry);
+        drawSettingsList();
+        const rowIndex = Math.max(0, Math.min(watchlist.length - 1, index + step));
+        const target = list.children[rowIndex]?.querySelector("button:not(:disabled)") || byId("import");
+        target.focus();
+      });
+      controls.append(button);
+    }
+    item.append(identity, controls);
+    list.append(item);
+  });
+  byId("watchlist-count").textContent = watchlist.length + " of " + maxRows + " instruments";
+  drawPreviews();
+}
+
+function number(number, digits) {
+  return number.toLocaleString("en", {minimumFractionDigits:digits, maximumFractionDigits:digits});
+}
+
+function signed(value, suffix = "") {
+  return (value < 0 ? "−" : "+") + number(Math.abs(value), 2) + suffix;
+}
+
+function quoteFor(row) {
+  return Object.hasOwn(fixtureQuotes, row.symbol) ? fixtureQuotes[row.symbol] : null;
+}
+
+function plot(canvas, row, range, delta, mini) {
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  if (!mini) return drawC152Preview(canvas, row, range, delta, context);
+  const {width, height} = canvas;
+  context.clearRect(0, 0, width, height);
+  if (!row || delta === null) return;
+
+  const seed = [...rowKey(row)].reduce((value, char) => value + char.charCodeAt(0), 0);
+  const rangeIndex = ranges.indexOf(range);
+  if (!mini) {
+    context.strokeStyle = "#3a4642";
+    context.lineWidth = 1;
+    context.beginPath();
+    for (let line = 1; line <= 3; line++) {
+      const y = Math.round(height * line / 4) + 0.5;
+      context.moveTo(0, y);
+      context.lineTo(width, y);
+    }
+    context.stroke();
+  }
+
+  const colors = chosenColors();
+  const margin = mini ? 2 : 12;
+  const candles = !mini && byId("chart-style").value === "candles";
+  const count = mini ? 16 : candles ? 30 : 45;
+  context.lineWidth = mini ? 1.7 : 2.8;
+  context.strokeStyle = colors[delta < 0 ? 1 : 0];
+  context.lineJoin = "round";
+  context.beginPath();
+  let last;
+  for (let i = 0; i < count; i++) {
+    const fraction = i / (count - 1);
+    const trend = (delta < 0 ? 1 : -1) * (fraction - 0.5) * 0.4;
+    const wave = Math.sin(i * (0.63 - rangeIndex * 0.09) + seed) * 0.13 + Math.sin(i * 1.76 + seed) * 0.05;
+    const x = margin + fraction * (width - margin * 2);
+    const y = height * (0.5 + trend + wave);
+    if (candles) {
+      const open = last ?? y + 8;
+      context.strokeStyle = context.fillStyle = colors[y <= open ? 0 : 1];
+      context.beginPath();
+      context.moveTo(x, Math.min(open, y) - 6);
+      context.lineTo(x, Math.max(open, y) + 6);
+      context.stroke();
+      context.fillRect(x - 2, Math.min(open, y), 5, Math.max(3, Math.abs(y - open)));
+      last = y;
+    } else if (i === 0) context.moveTo(x, y); else context.lineTo(x, y);
+  }
+  if (!candles) context.stroke();
+}
+
+function localClock() {
+  const zone = byId("time-zone").value || "Etc/UTC";
+  try {
+    return new Intl.DateTimeFormat("en-GB", {timeZone:zone, hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).format(new Date());
+  } catch {
+    return new Intl.DateTimeFormat("en-GB", {timeZone:"Etc/UTC", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).format(new Date());
+  }
+}
+
+function drawChartStyleIcon() {
+  const candles = byId("chart-style").value === "candles";
+  byId("chart-style-toggle").setAttribute("aria-label", candles ? "Switch to line chart" : "Switch to candlesticks");
+  byId("chart-style-icon").innerHTML = candles ?
+    '<path d="M10 1v18M4 4v12M16 3v14M2 7h4v6H2zM8 8h4v7H8zM14 6h4v8h-4z" fill="none" stroke="currentColor" stroke-width="1.5"/>' :
+    '<path d="M1 14 5 11l4 2 5-7 5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+
+function drawC152Preview(canvas, row, range, delta, context = canvas.getContext("2d")) {
+  const {width,height} = canvas;
+  canvas.dataset.symbol = row?.symbol || "";
+  canvas.dataset.range = range;
+  canvas.dataset.replay = String(replayPreview);
+  canvas.dataset.asOf = localClock();
+  context.clearRect(0,0,width,height);
+  context.fillStyle = "#080b10";
+  context.fillRect(0,0,width,height);
+  drawChartStyleIcon();
+  if (!row) return;
+  const quote = quoteFor(row);
+  const [price,currency] = quote ? [quote[0],quote[2]] : [null,""];
+  const colors = chosenColors();
+  const positive = delta >= 0;
+  const changeColor = colors[positive ? 0 : 1];
+  const fmt = value => value.toLocaleString("en", {minimumFractionDigits:2,maximumFractionDigits:2});
+  const text = (value,x,y,options={}) => {
+    context.fillStyle = options.color || "#f1f1e7";
+    context.font = options.font || "12px ui-monospace,Consolas,monospace";
+    context.textAlign = options.align || "left";
+    context.textBaseline = "alphabetic";
+    context.fillText(value,x,y);
+  };
+  text(row.symbol,234,36,{font:"bold 17px ui-monospace,Consolas,monospace",align:"center"});
+  if (!dailyOnly) text(range,234,54,{font:"10px ui-monospace,Consolas,monospace",align:"center",color:"#aeb6ad"});
+  if (replayPreview) text((delta >= 0 ? "+" : "") + Number(delta || 0).toFixed(2) + "% · " + byId("window").value + " MIN",234,71,{font:"bold 11px ui-monospace,Consolas,monospace",align:"center",color:changeColor});
+  text("MAX",18,91,{font:"9px ui-monospace,Consolas,monospace",color:"#aeb6ad"});
+  text(price === null ? "—" : fmt(price * 1.024),75,91,{font:"10px ui-monospace,Consolas,monospace"});
+  text("MIN",18,112,{font:"9px ui-monospace,Consolas,monospace",color:"#aeb6ad"});
+  text(price === null ? "—" : fmt(price * 0.978),75,112,{font:"10px ui-monospace,Consolas,monospace"});
+  text(price === null ? "—" : fmt(price),392,80,{font:"bold 13px ui-monospace,Consolas,monospace",align:"right"});
+  text(price === null ? "" : (delta < 0 ? "−" : "+") + Math.abs(delta).toFixed(2) + "%",392,115,{font:"bold 11px ui-monospace,Consolas,monospace",align:"right",color:changeColor});
+  context.strokeStyle = "#3a4642";
+  context.lineWidth = 1;
+  context.beginPath();
+  for (const y of [193.5,249.5,305.5]) { context.moveTo(0,y); context.lineTo(468,y); }
+  context.stroke();
+  const seed = [...rowKey(row)].reduce((value,char) => value + char.charCodeAt(0),0);
+  const candles = byId("chart-style").value === "candles";
+  let last;
+  context.lineWidth = 2.5;
+  context.strokeStyle = changeColor;
+  context.beginPath();
+  for (let i=0;i<45;i++) {
+    const fraction=i/44;
+    const trend=(delta < 0 ? 1 : -1)*(fraction-.5)*.4;
+    const wave=Math.sin(i*.54+seed)*.13+Math.sin(i*1.76+seed)*.05;
+    const x=fraction*468;
+    const y=249+(trend+wave)*190;
+    if(candles){
+      const open=last ?? y+8;
+      context.strokeStyle=context.fillStyle=colors[y<=open?0:1];
+      context.beginPath(); context.moveTo(x,Math.max(137,Math.min(open,y)-6)); context.lineTo(x,Math.min(362,Math.max(open,y)+6)); context.stroke();
+      context.fillRect(x-2,Math.min(open,y),5,Math.max(3,Math.abs(y-open))); last=y;
+    } else if(i===0) context.moveTo(x,y); else context.lineTo(x,y);
+  }
+  if(!candles) context.stroke();
+  const ticks = range === "1D" ? ["00:00","06:00","12:00","18:00"] : ["−3","−2","−1","NOW"];
+  context.fillStyle="#aeb6ad"; context.font="9px ui-monospace,Consolas,monospace";
+  ticks.forEach((tick,index)=>{context.textAlign=index===0?"left":index===ticks.length-1?"right":"center";context.fillText(tick,index===0?0:index===ticks.length-1?468:index*156,368);});
+  if(replayPreview) text((localClock()) + " · " + (price === null ? "—" : fmt(price * .997)),234,126,{font:"10px ui-monospace,Consolas,monospace",align:"center",color:"#aeb6ad"});
+  text("As-of " + localClock(),234,405,{font:"10px ui-monospace,Consolas,monospace",align:"center",color:"#aeb6ad"});
+  text((activeLink ? "CONNECTED" : "OFFLINE") + " · MARKET UNKNOWN",234,423,{font:"9px ui-monospace,Consolas,monospace",align:"center",color:activeLink ? "#64e9ff" : "#aeb6ad"});
+  drawChartStyleIcon();
+}
+
+function chosenColors() {
+  return palettes[byId("palette").value] || [byId("up-color").value, byId("down-color").value];
+}
+
+function readableOnWatch(color) {
+  const luminance = hex => {
+    const components = hex.match(/[0-9a-f]{2}/gi).map(part => {
+      const sample = Number.parseInt(part, 16) / 255;
+      return sample <= 0.04045 ? sample / 12.92 : ((sample + 0.055) / 1.055) ** 2.4;
+    });
+    return components[0] * 0.2126 + components[1] * 0.7152 + components[2] * 0.0722;
+  };
+  return (luminance(color) + 0.05) / (luminance("#080b10") + 0.05) >= 4.5;
+}
+
+function drawPreviews() {
+  const custom = byId("palette").value === "custom";
+  byId("up-label").hidden = !custom;
+  byId("down-label").hidden = !custom;
+  byId("color-guide").hidden = !custom;
+  const [up, down] = chosenColors();
+  document.documentElement.style.setProperty("--up", up);
+  document.documentElement.style.setProperty("--down", down);
+  const showVenue = byId("venue").checked;
+  const showAbsolute = byId("absolute").checked;
+  const showSparklines = !dailyOnly && byId("sparklines").checked;
+  const overview = byId("overview");
+  const row = watchlist.find(row => rowKey(row) === selection) || watchlist[0];
+  selection = row && rowKey(row);
+  const tickerScroll = overview.scrollTop;
+  overview.classList.toggle("no-lines", !showSparklines);
+  overview.classList.toggle("with-absolute", showAbsolute);
+  overview.replaceChildren();
+
+  for (const entry of watchlist) {
+    const fixture = quoteFor(entry);
+    const button = element("button");
+    button.type = "button";
+    button.setAttribute("aria-current", String(entry === row));
+    const title = element("span", entry.symbol);
+    if (showVenue) title.append(element("small", entry.venue));
+    button.append(title, element("span", fixture ? number(fixture[0], 2) : "—"));
+    const tone = fixture ? (fixture[1] < 0 ? "negative" : "positive") : "";
+    const change = element("span", fixture ? signed(fixture[1], "%") : "—", "delta " + tone);
+    if (fixture && showAbsolute) change.append(element("small", signed(fixture[0] - fixture[0] / (1 + fixture[1] / 100))));
+    button.append(change);
+    if (showSparklines) {
+      const spark = element("canvas");
+      spark.width = 64;
+      spark.height = 22;
+      spark.setAttribute("aria-hidden", "true");
+      plot(spark, entry, "1W", fixture ? fixture[1] : null, true);
+      button.append(spark);
+    }
+    button.addEventListener("click", () => {
+      selection = rowKey(entry);
+      drawPreviews();
+      overview.querySelector("[aria-current=true]")?.focus();
+    });
+    overview.append(button);
+  }
+  if (!watchlist.length) overview.append(element("p", "Your watchlist is empty.", "no-data"));
+  overview.scrollTop = tickerScroll;
+
+  const fixture = row && quoteFor(row);
+  byId("ticker-as-of").textContent = "As-of " + localClock();
+  byId("ticker-clock").textContent = localClock();
+  byId("ticker-market-state").textContent = (activeLink ? "CONNECTED" : "OFFLINE") + " · MARKET UNKNOWN";
+  plot(byId("chart"), row, dailyOnly ? "1D" : previewRange, fixture ? fixture[1] : null, false);
+  for (const button of byId("preview-ranges").children) {
+    button.setAttribute("aria-pressed", String(button.value === previewRange));
+    button.disabled = !row;
+  }
+}
+
+for (const range of ranges) {
+  const button = element("button", range);
+  button.value = range;
+  button.type = "button";
+  button.addEventListener("click", () => { previewRange = range; drawPreviews(); });
+  byId("preview-ranges").append(button);
+}
+
+const secrets = [
+  {section:"wifi", name:"password", set:"passwordSet", clear:"clearPassword", id:"password"},
+  {section:"credentials", name:"twelveData", set:"twelveDataSet", clear:"clearTwelveData", id:"twelve-data"},
+  {section:"credentials", name:"eodhd", set:"eodhdSet", clear:"clearEodhd", id:"eodhd"},
+  {section:"credentials", name:"alpacaKey", set:"alpacaKeySet", clear:"clearAlpacaKey", id:"alpaca-key"},
+  {section:"credentials", name:"alpacaSecret", set:"alpacaSecretSet", clear:"clearAlpacaSecret", id:"alpaca-secret"}
+];
+const isAP = location.hostname === "192.168.4.1" || new URLSearchParams(location.search).get("transport") === "ap";
+const serialSupported = "serial" in navigator;
+let activeLink = null;
+let busy = false;
+let statusSnapshot = null;
+const menuButtons = document.querySelectorAll(".menu button");
+const testButtons = byId("test-controls").querySelectorAll("button");
+
+for (const selected of menuButtons) {
+  selected.addEventListener("click", () => {
+    for (const button of menuButtons) {
+      const current = selected === button;
+      button.setAttribute("aria-pressed", String(current));
+      byId(button.getAttribute("aria-controls")).hidden = !current;
+    }
+    byId("connection").hidden = !byId("quick-reference").hidden;
+    if (!byId("device-tools").hidden) refreshDiagnostics();
+  });
+}
+
+function showMessage(message, error = false) {
+  byId("message").textContent = message;
+  byId("message").classList.toggle("error", error);
+}
+
+function showToolMessage(id, message, error = false) {
+  byId(id).textContent = message;
+  byId(id).classList.toggle("error", error);
+}
+
+function formatUptime(seconds) {
+  return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    .map(unit => String(unit).padStart(2, "0")).join(":");
+}
+
+function showDeviceStatus(status) {
+  statusSnapshot = status;
+  const detail = byId("device-status");
+  detail.replaceChildren();
+  detail.hidden = !status;
+  if (!status) return;
+
+  const fields = [["Watch mode", status.mode === "setup" ? "Setup Wi-Fi" : "Watch"]];
+  if (status.mode === "setup") fields.push(["Market connection", "Paused for setup"]);
+  else if (typeof status.online === "boolean") fields.push(["Market connection", status.online ? "Connected" : "Offline"]);
+  if (typeof status.configured === "boolean") fields.push(["Market setup", status.configured ? "Configured" : "Needs setup"]);
+  if (typeof status.feed === "string") fields.push(["Quote feed", status.feed]);
+  if (Number.isInteger(status.quoteCount)) fields.push(["Quoted listings", status.quoteCount]);
+  if (Number.isSafeInteger(status.latestQuoteUtc) && status.latestQuoteUtc > 0 && status.latestQuoteUtc < 8640000000000) {
+    const utc = new Date(status.latestQuoteUtc * 1000).toISOString();
+    fields.push(["Latest quote (UTC)", utc.slice(0, 19).replace("T", " ")]);
+  }
+  if (Number.isInteger(status.batteryPercent)) fields.push(["Battery", status.batteryPercent + "%"]);
+  if (typeof status.imuAvailable === "boolean") fields.push(["Motion sensor", status.imuAvailable ? "Available" : "Unavailable"]);
+  if (Number.isInteger(status.uptimeSeconds)) fields.push(["Uptime", formatUptime(status.uptimeSeconds)]);
+  if (Number.isInteger(status.heapFreeBytes)) fields.push(["Free heap", Math.round(status.heapFreeBytes / 1024) + " KiB"]);
+  const startup = status.startup;
+  if (Number.isInteger(startup?.elapsedMs) && startup.elapsedMs > 0) {
+    fields.push(["Startup time", (startup.elapsedMs / 1000).toFixed(1) + " s"]);
+    if (startup.view === "chart" || startup.view === "ticker") {
+      fields.push(["Opening screen", startup.view === "chart" ? "Chart" : "Ticker"]);
+    }
+    if (Number.isInteger(startup.quoteCount)) fields.push(["Quotes at startup", startup.quoteCount]);
+  }
+  for (const [label, value] of fields) {
+    const pair = element("div");
+    pair.append(element("dt", label), element("dd", String(value)));
+    detail.append(pair);
+  }
+}
+
+function showDeviceLog(logs, message) {
+  const list = byId("device-log");
+  const empty = byId("device-log-empty");
+  list.replaceChildren();
+  for (const log of [...logs].reverse()) {
+    if (!Number.isInteger(log?.uptimeSeconds) || log.uptimeSeconds < 0 || typeof log.event !== "string") continue;
+    const item = element("li");
+    const timestamp = element("time", "+" + formatUptime(log.uptimeSeconds));
+    timestamp.dateTime = "PT" + log.uptimeSeconds + "S";
+    item.append(timestamp, document.createTextNode(log.event));
+    list.append(item);
+  }
+  list.hidden = !list.childElementCount;
+  empty.hidden = !list.hidden;
+  empty.textContent = message;
+}
+
+function clearDiagnostics() {
+  showDeviceStatus(null);
+  showDeviceLog([], "Device events appear here after connecting.");
+  showToolMessage("device-message", "Connect the watch to read its status and logs.");
+  showToolMessage("test-message", "Connect the watch to run a test.");
+}
+
+async function getDeviceLogs(link) {
+  const response = await link.request("get_logs");
+  if (!Array.isArray(response.logs)) throw new Error("The watch returned unreadable device events.");
+  if (activeLink === link) showDeviceLog(response.logs, "No recent device events.");
+}
+
+async function refreshDiagnostics() {
+  if (!activeLink || busy) return;
+  const link = activeLink;
+  setBusy(true);
+  showToolMessage("device-message", "Reading device status…");
+  try {
+    const response = await link.request("get_status");
+    if (activeLink !== link) return;
+    showDeviceStatus(response.status);
+    if (statusSnapshot?.deviceTools === true) {
+      await getDeviceLogs(link);
+      if (activeLink === link) showToolMessage("device-message", "Status and logs refreshed.");
+    } else {
+      showDeviceLog([], "Device events are unavailable with this firmware.");
+      showToolMessage("device-message", "Status refreshed.");
+    }
+  } catch (error) {
+    if (activeLink === link) showToolMessage("device-message", error.message, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+for (const button of testButtons) {
+  button.addEventListener("click", async () => {
+    if (!activeLink || busy) return;
+    const link = activeLink;
+    const name = button.dataset.test;
+    const prompts = {
+      display: "Display test started. Look for the color bars on the watch.",
+      haptic: "Vibration test started. Feel for a brief pulse.",
+      speaker: "Speaker test started. Listen for a short tone."
+    };
+    setBusy(true);
+    try {
+      await link.request("device_test", {name});
+      if (activeLink !== link) return;
+      showToolMessage("test-message", prompts[name]);
+      try {
+        await getDeviceLogs(link);
+      } catch (error) {
+        if (activeLink === link) showToolMessage("device-message", error.message, true);
+      }
+    } catch (error) {
+      if (activeLink === link) showToolMessage("test-message", error.message, true);
+    } finally {
+      setBusy(false);
+    }
+  });
+}
+
+function clearSecretInputs() {
+  for (const {id} of secrets) {
+    byId(id).value = "";
+    byId(id).disabled = false;
+    byId("clear-" + id).checked = false;
+  }
+}
+
+function resolveBrowserZone() {
+  const system = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const aliases = {
+    UTC:"Etc/UTC", GMT:"Etc/UTC", "Asia/Calcutta":"Asia/Kolkata",
+    "Asia/Hong_Kong":"Asia/Singapore", "Asia/Shanghai":"Asia/Singapore",
+    "Europe/Berlin":"Europe/Zurich", "Europe/Paris":"Europe/Zurich",
+    "Europe/Rome":"Europe/Zurich", "Europe/Vienna":"Europe/Zurich",
+    "Europe/Amsterdam":"Europe/Zurich", "Europe/Brussels":"Europe/Zurich",
+    "Europe/Madrid":"Europe/Zurich", "Europe/Warsaw":"Europe/Zurich",
+    "Europe/Stockholm":"Europe/Zurich", "Europe/Prague":"Europe/Zurich",
+    "America/Toronto":"America/New_York", "America/Vancouver":"America/Los_Angeles"
+  };
+  const zone = aliases[system] || system;
+  return [...byId("time-zone").options].some(option => option.value === zone) ? zone : "";
+}
+
+function updateZoneChoice() {
+  const detected = byId("auto-time-zone").checked && resolveBrowserZone();
+  const select = byId("time-zone");
+  if (detected) select.value = detected;
+  select.disabled = !!detected;
+  byId("zone-note").textContent = detected ? "This browser will save " + detected + " to the watch." :
+    byId("auto-time-zone").checked ? "This browser’s zone is outside the watch list. Choose a zone to save." :
+    "The watch uses the time zone you save here.";
+}
+
+function readConfig(config) {
+  if (!config || config.version !== 1 || !Array.isArray(config.watchlist)) {
+    throw new Error("The watch returned an incompatible settings format.");
+  }
+  watchlist = config.watchlist.map(({symbol, venue}) => ({symbol, venue}));
+  dailyOnly = config.dailyChartOnly !== false;
+  document.body.classList.toggle("daily-chart-only", dailyOnly);
+  byId("range").value = ranges.includes(config.defaultRange) ? config.defaultRange : "1D";
+  previewRange = byId("range").value;
+  byId("chart-style").value = config.chartStyle === "candles" ? "candles" : "line";
+  byId("time-zone").value = config.timeZone || "Etc/UTC";
+  if (!byId("time-zone").value) byId("time-zone").value = "Etc/UTC";
+  byId("auto-time-zone").checked = !!config.autoTimeZone;
+  updateZoneChoice();
+  byId("palette").value = ["classic", "alternate", "custom"].includes(config.palette) ? config.palette : "classic";
+  byId("up-color").value = config.upColor || palettes.classic[0];
+  byId("down-color").value = config.downColor || palettes.classic[1];
+  byId("display-mode").value = config.displayMode === "upright" ? "upright" : "always";
+  byId("shake-to-wake").checked = config.shakeToWake === true;
+  byId("venue").checked = config.fields?.venue ?? true;
+  byId("absolute").checked = !!config.fields?.absoluteChange;
+  byId("sparklines").checked = config.fields?.sparklines ?? true;
+  byId("ssid").value = config.wifi?.ssid ?? "";
+  byId("alarm").checked = !!config.alarm?.enabled;
+  byId("threshold").value = config.alarm?.thresholdPercent ?? 3;
+  byId("window").value = config.alarm?.windowMinutes ?? 15;
+  byId("sound").checked = !!config.alarm?.sound;
+  clearSecretInputs();
+  for (const {section, set, id} of secrets) {
+    byId(id + "-state").textContent = config[section]?.[set] ? "Saved on watch" : "No value saved";
+  }
+  drawSettingsList();
+}
+
+function writeConfig() {
+  if (!watchlist.length) throw new Error("Add at least one instrument before saving.");
+  if (byId("palette").value === "custom" && !chosenColors().every(color => readableOnWatch(color))) {
+    throw new Error("Choose gain and loss colors with at least 4.5:1 contrast on the watch background.");
+  }
+  const wifi = {ssid:byId("ssid").value};
+  if (new TextEncoder().encode(wifi.ssid).length > 32) {
+    throw new Error("The Wi-Fi name must fit in 32 UTF-8 bytes.");
+  }
+  const config = {
+    version:1,
+    chartStyle:byId("chart-style").value, timeZone:byId("time-zone").value,
+    autoTimeZone:byId("auto-time-zone").checked,
+    watchlist, ...(dailyOnly ? {} : {defaultRange:byId("range").value}), palette:byId("palette").value,
+    upColor:byId("up-color").value, downColor:byId("down-color").value,
+    displayMode:byId("display-mode").value, shakeToWake:byId("shake-to-wake").checked,
+    fields:{venue:byId("venue").checked, absoluteChange:byId("absolute").checked,
+      ...(dailyOnly ? {} : {sparklines:byId("sparklines").checked})},
+    wifi, credentials:{},
+    alarm:{
+      enabled:byId("alarm").checked, thresholdPercent:byId("threshold").valueAsNumber,
+      windowMinutes:byId("window").valueAsNumber, sound:byId("sound").checked
+    }
+  };
+  for (const {section, name, clear, id} of secrets) {
+    const value = byId(id).value;
+    if (byId("clear-" + id).checked) {
+      config[section][clear] = true;
+    } else if (value) {
+      if (id !== "password" && !/^[A-Za-z0-9_.-]+$/.test(value)) {
+        throw new Error("Provider keys may contain letters, digits, dots, hyphens, or underscores.");
+      }
+      const maxBytes = id === "password" ? 64 : 128;
+      if (new TextEncoder().encode(value).length > maxBytes) throw new Error("One of the secret fields exceeds its byte limit.");
+      config[section][name] = value;
+    }
+  }
+  return config;
+}
+
+function syncConnectionControls() {
+  const usb = activeLink?.type === "USB";
+  byId("connect-usb").disabled = busy || usb || !serialSupported;
+  byId("disconnect-usb").hidden = !usb;
+  byId("disconnect-usb").disabled = busy;
+  byId("connect-ap").disabled = busy;
+  byId("save").disabled = busy || !activeLink;
+  byId("refresh-device").disabled = busy || !activeLink;
+  const testsAvailable = activeLink && statusSnapshot?.deviceTools === true && statusSnapshot?.deviceTests === true;
+  for (const button of testButtons) button.disabled = busy || !testsAvailable;
+  byId("connection-state").textContent = activeLink ? "Connected over " + activeLink.type : "Offline preview";
+  drawPreviews();
+}
+
+function setBusy(value) {
+  busy = value;
+  syncConnectionControls();
+}
+
+const setupErrors = {
+  invalid_setup_key:"Check the setup code shown on the watch.",
+  ap_only:"Join the setup Wi-Fi shown on the watch.",
+  request_too_large:"The settings exceed the watch's request limit.",
+  invalid_json:"The watch could not read the request. Reload the companion and try again.",
+  unknown_command:"The watch does not support this action.",
+  config_required:"The request did not include settings. Reload the companion and try again.",
+  unsupported_version:"This version of the companion sends a settings format the watch does not support.",
+  storage_failed:"The watch could not save its settings.",
+  watchlist_size:"The watchlist must contain 1 to 12 instruments.",
+  unverified_venue:"Check the venue for each instrument.",
+  duplicate_listing:"Remove any duplicate symbol and venue combinations.",
+  invalid_range:"Choose a supported chart range.",
+  invalid_palette:"Choose colors that meet the watch's contrast requirement.",
+  invalid_section:"A section of the settings was unreadable. Reload the companion and try again.",
+  invalid_fields:"Check the display field choices.",
+  invalid_alarm:"Check the alarm and sound choices.",
+  invalid_threshold:"Enter an alarm threshold between 0.1% and 50%.",
+  invalid_window:"Enter a whole number from 10 to 60 minutes for the alarm lookback.",
+  invalid_chart_style:"Choose Line or Candlesticks for the chart type.",
+  invalid_display_mode:"Choose Always on or Upright only for the standby display.",
+  invalid_shake_to_wake:"Check the Shake to wake setting.",
+  invalid_time_zone:"Choose a supported time zone.",
+  invalid_ssid:"The Wi-Fi name must fit in 32 UTF-8 bytes.",
+  invalid_wifi_password:"Check the Wi-Fi password. It must fit in 64 UTF-8 bytes.",
+  invalid_provider_key:"Check the data-provider keys.",
+  quote_budget_exceeded:"Reduce the number of instruments that use Twelve Data on this watchlist.",
+  invalid_qa_step:"This QA action is unknown to the watch.",
+  invalid_test:"This device test is unknown to the watch.",
+  test_busy:"The watch is busy. Wait for the current test or alert to finish.",
+  test_unavailable:"This test is unavailable on the watch."
+};
+
+function requireOk(reply) {
+  if (reply?.ok === true) return reply;
+  throw new Error(Object.hasOwn(setupErrors, reply?.error) ? setupErrors[reply.error] : "The watch rejected the request.");
+}
+
+class SerialLink {
+  constructor(port) {
+    this.type = "USB";
+    this.port = port;
+    this.sequence = 0;
+    this.pending = new Map();
+    this.reader = port.readable.getReader();
+    this.closing = false;
+    this.reading = this.readResponses();
+  }
+
+  request(cmd, body, timeout = 5000) {
+    if (this.closing || !this.port.writable) return Promise.reject(new Error("The USB connection is closed."));
+    const id = ++this.sequence;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error("The watch did not respond over USB. Check that setup is open on the watch."));
+      }, timeout);
+      this.pending.set(id, {
+        finish: (reply, error) => {
+          clearTimeout(timer);
+          this.pending.delete(id);
+          if (error) reject(error); else resolve(reply);
+        }
+      });
+      this.send({id, cmd, ...body}).catch(error => this.pending.get(id)?.finish(null, error));
+    }).then(requireOk);
+  }
+
+  async send(request) {
+    const writer = this.port.writable.getWriter();
+    try {
+      const line = new TextEncoder().encode("@JSON " + JSON.stringify(request) + "\n");
+      await writer.write(line);
+    } finally {
+      writer.releaseLock();
+    }
+  }
+
+  async readResponses() {
+    const decoder = new TextDecoder();
+    let buffer = "";
+    try {
+      while (!this.closing) {
+        const {value, done} = await this.reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {stream:true});
+        let newline = buffer.indexOf("\n");
+        while (newline >= 0) {
+          this.handleLine(buffer.slice(0, newline).trim());
+          buffer = buffer.slice(newline + 1);
+          newline = buffer.indexOf("\n");
+        }
+        if (buffer.length > 16384) buffer = "";
+      }
+    } catch {
+      // A port removed mid-transfer ends the session and all outstanding requests.
+    } finally {
+      this.reader.releaseLock();
+      this.rejectPending();
+      if (!this.closing && activeLink === this) {
+        activeLink = null;
+        clearDiagnostics();
+        syncConnectionControls();
+        showMessage("The USB connection ended. Reconnect the watch to continue.", true);
+      }
+    }
+  }
+
+  handleLine(line) {
+    if (!line.startsWith("@JSON ")) return;
+    try {
+      const reply = JSON.parse(line.slice(6));
+      this.pending.get(reply.id)?.finish(reply);
+    } catch {
+      // Non-protocol console output may share the serial stream.
+    }
+  }
+
+  rejectPending() {
+    for (const request of this.pending.values()) request.finish(null, new Error("The USB connection ended."));
+  }
+
+  async close() {
+    this.closing = true;
+    await this.reader.cancel().catch(() => {});
+    await this.reading;
+    await this.port.close().catch(() => {});
+  }
+}
+
+class APLink {
+  constructor(token) {
+    this.type = "setup Wi-Fi";
+    this.token = token;
+  }
+
+  async request(cmd, body) {
+    const routes = {get_status:"status", get_config:"config", set_config:"config", get_logs:"logs", device_test:"test"};
+    const address = "/api/" + routes[cmd];
+    const headers = {"X-Setup-Token":this.token};
+    if (body) headers["Content-Type"] = "application/json";
+    let response, reply;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      response = await fetch(address, {
+        method:body ? "POST" : "GET", headers, cache:"no-store",
+        body:body ? JSON.stringify(body) : undefined,
+        signal:controller.signal
+      });
+      reply = await response.json().catch(() => null);
+    } catch {
+      throw new Error("The watch could not be reached. Check that you are still on its setup Wi-Fi.");
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (response.status === 401 || response.status === 403) {
+      const code = reply?.error;
+      const message = code === "invalid_setup_key" || code === "ap_only" ? setupErrors[code] :
+        "Check the setup code shown on the watch and reconnect to setup Wi-Fi.";
+      if (activeLink === this) {
+        activeLink = null;
+        clearDiagnostics();
+        for (const {id} of secrets) byId(id + "-state").textContent = "Saved state unknown";
+        byId("save").textContent = "Save to watch";
+        byId("token").value = "";
+        showMessage(message, true);
+        byId("token").focus();
+      }
+      throw new Error(message);
+    }
+    if (!reply) throw new Error("The watch returned an unreadable response.");
+    return requireOk(reply);
+  }
+}
+
+async function connect(link, checkBoot = false) {
+  let response;
+  try {
+    response = await link.request("get_status", undefined, checkBoot ? 2200 : undefined);
+  } catch (error) {
+    if (!checkBoot || !error.message.startsWith("The watch did not respond")) throw error;
+    response = await link.request("get_status");
+  }
+  if (response.status?.version !== 1) throw new Error("The connected device did not identify itself as a compatible Bear Watch.");
+  const saved = await link.request("get_config");
+  readConfig(saved.config);
+  activeLink = link;
+  showDeviceStatus(response.status);
+  showToolMessage("test-message", response.status.deviceTests === true ?
+    "Run a test and check the watch for the result." : "Device tests are unavailable with this firmware.");
+  byId("save").textContent = "Save to watch";
+  showMessage("Loaded settings from the watch.");
+}
+
+byId("usb-controls").hidden = isAP;
+byId("ap-form").hidden = !isAP;
+if (isAP) byId("connection-guide").textContent = "Enter the setup code displayed on your watch.";
+if (!isAP && !serialSupported) {
+  showMessage("USB setup is unavailable in this browser. Open the companion in desktop Chrome or Edge, or join the watch’s setup Wi-Fi.");
+}
+
+byId("connect-usb").addEventListener("click", async () => {
+  if (busy || !serialSupported) return;
+  setBusy(true);
+  let port;
+  let link;
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({baudRate:115200});
+    link = new SerialLink(port);
+    showMessage("Reading the watch over USB…");
+    await connect(link, true);
+  } catch (error) {
+    if (link) await link.close();
+    else if (port?.readable) await port.close().catch(() => {});
+    showMessage(error.name === "NotFoundError" ? "No USB port was selected." : error.message, error.name !== "NotFoundError");
+  } finally {
+    setBusy(false);
+    if (activeLink && !byId("device-tools").hidden) refreshDiagnostics();
+  }
+});
+
+byId("disconnect-usb").addEventListener("click", async () => {
+  if (busy || activeLink?.type !== "USB") return;
+  setBusy(true);
+  const link = activeLink;
+  activeLink = null;
+  await link.close();
+  clearDiagnostics();
+  clearSecretInputs();
+  showMessage("Disconnected USB.");
+  setBusy(false);
+});
+
+byId("ap-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (busy || !isAP) return;
+  setBusy(true);
+  activeLink = null;
+  clearDiagnostics();
+  try {
+    await connect(new APLink(byId("token").value.trim()));
+    byId("token").value = "";
+  } catch (error) {
+    showMessage(error.message, true);
+  } finally {
+    setBusy(false);
+    if (activeLink && !byId("device-tools").hidden) refreshDiagnostics();
+  }
+});
+
+byId("settings").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!activeLink || busy) return;
+  setBusy(true);
+  byId("save").textContent = "Saving…";
+  const link = activeLink;
+  try {
+    const reply = await link.request("set_config", {config:writeConfig()});
+    byId("save").textContent = "Saved";
+    clearSecretInputs();
+    try {
+      const config = reply.config || (await link.request("get_config")).config;
+      readConfig(config);
+      showMessage("Saved settings to the watch.");
+    } catch {
+      if (activeLink === link) {
+        showMessage("The watch confirmed the save. Reconnect to refresh the displayed settings.");
+      }
+    }
+  } catch (error) {
+    byId("save").textContent = "Save to watch";
+    showMessage(error.message, true);
+    byId("message").scrollIntoView({block:"nearest"});
+  } finally {
+    setBusy(false);
+  }
+});
+
+byId("settings").addEventListener("input", () => { if (!busy) byId("save").textContent = "Save to watch"; });
+byId("review").addEventListener("click", reviewImport);
+byId("confirm-import").addEventListener("click", importReviewed);
+byId("cancel-import").addEventListener("click", () => { byId("review-panel").hidden = true; });
+byId("import").addEventListener("input", () => { byId("review-panel").hidden = true; });
+byId("print").addEventListener("click", () => window.print());
+byId("refresh-device").addEventListener("click", refreshDiagnostics);
+byId("chart-style").addEventListener("change", drawPreviews);
+byId("chart-style-toggle").addEventListener("click", () => {
+  byId("chart-style").value = byId("chart-style").value === "candles" ? "line" : "candles";
+  byId("chart-style").dispatchEvent(new Event("change", {bubbles:true}));
+});
+byId("replay-preview").addEventListener("click", event => {
+  replayPreview = !replayPreview;
+  event.currentTarget.setAttribute("aria-pressed", String(replayPreview));
+  drawPreviews();
+});
+byId("auto-time-zone").addEventListener("change", updateZoneChoice);
+byId("range").addEventListener("change", () => { previewRange = byId("range").value; drawPreviews(); });
+for (const id of ["palette", "up-color", "down-color", "venue", "absolute", "sparklines", "time-zone"]) {
+  byId(id).addEventListener("input", drawPreviews);
+}
+for (const {id} of secrets) {
+  byId("clear-" + id).addEventListener("change", event => { byId(id).disabled = event.target.checked; });
+}
+
+drawSettingsList();
+syncConnectionControls();
+setInterval(() => {
+  byId("ticker-as-of").textContent = "As-of " + localClock();
+  drawPreviews();
+}, 60_000);
+</script>
+</body>
+</html>
